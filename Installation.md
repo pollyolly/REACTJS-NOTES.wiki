@@ -19,7 +19,7 @@ $npm install -D tailwindcss
 $npx tailwindcss init
 ```
 ### Copy inside
-tailwind.config.js
+mern-blog/tailwind.config.js
 ```
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -31,4 +31,10 @@ module.exports = {
   },
   plugins: [],
 }
+```
+src/index.css
+```
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 ```
