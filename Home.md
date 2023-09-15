@@ -1,4 +1,4 @@
-1. Use Constants
+### 1. Use Constants
 ```
 // constants.js or en.js
 const MESSAGES = { 
@@ -24,4 +24,29 @@ const Home = () => {
 }
 
 export default Home;
+```
+### 2. Use Helpers / Utils
+```
+// dateUtils.js : Moved the formatDate to a seprate util file to have reusability
+
+export function formatDate(date) {
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    return new Date(date).toLocaleDateString(undefined, options);
+}
+```
+```
+// Updated Blog.jsx component after util
+import React, { Component } from 'react';
+import { formatDate } from './dateUtils'; 
+
+const Blog = ({title, content, date}) => {
+	return (
+        <div>
+            <h2>{title}</h2>
+            <p>{content}</p>
+            <p>Published on: {formatDate(date)}</p>
+        </div>
+    );
+}
+}
 ```
