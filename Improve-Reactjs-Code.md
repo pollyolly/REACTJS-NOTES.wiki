@@ -50,3 +50,42 @@ const Blog = ({title, content, date}) => {
 }
 }
 ```
+### 3. Learn How to Use Props
+How to Use Props
+```
+const Input = (props) => {
+    return <input 
+    type={props.type} 
+    placeholder={props.placeholder} 
+    name={props.name} 
+    className="block p-2 my-2 text-black" 
+    onChange={props.changeHandler}/>
+}
+
+export default Input;
+```
+How to destructure props
+```
+const { type, placeholder, name, changeHandler } = props
+
+const Input = (props) => {
+    const { type, placeholder, name, changeHandler } = props;
+    return <input 
+    type={type} 
+    placeholder={placeholder} 
+    name={name} 
+    className="block p-2 my-2 text-black" 
+    onChange={changeHandler}/>
+}
+```
+How to destructure props in component arguments
+```
+const Input = ({ type, placeholder, name, changeHandler }) => {
+    return <input 
+    type={type} 
+    placeholder={placeholder} 
+    name={name} 
+    className="block p-2 my-2 text-black" 
+    onChange={changeHandler}/>
+}
+```
