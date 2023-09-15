@@ -249,3 +249,83 @@ function App() {
 export default App;
 
 ```
+### 8. Use Unique Values for Key Attributes
+```
+// List.jsx
+import React from 'react';
+
+const List = ({ items }) => (
+
+  return(<ul>
+    {items.map((item, index) => (
+      <li key={index}>{item}</li>
+    ))}
+  </ul>)
+);
+
+export default List;
+```
+```
+// App.jsx
+import List from './List';
+
+const App = () => {
+  const items = ['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5'];
+
+  return (
+    <div>
+      <h1>Simple List Example</h1>
+      <List items={items} />
+    </div>
+  );
+};
+
+export default App;
+```
+### 9. Use Types
+```
+import React from 'react';
+import PropTypes from 'prop-types';
+
+const UserCard = ({ name, age, email }) => {
+  return (
+    <div>
+      <h2>User Card</h2>
+      <p>Name: {name}</p>
+      <p>Age: {age}</p>
+      <p>Email: {email}</p>
+    </div>
+  );
+};
+
+// Define the prop types for the UserCard component
+UserCard.propTypes = {
+  name: PropTypes.string.isRequired, // A required string prop
+  age: PropTypes.number.isRequired,  // A required number prop
+  email: PropTypes.string,           // An optional string prop
+};
+```
+```
+import UserCard from 'userCard';
+
+const App = () => {
+  return (
+    <div>
+      <h1>PropTypes Example</h1>
+      <UserCard name="John Doe" age={30} email="john@example.com" />
+    </div>
+  );
+};
+
+export default App;
+```
+### 10. Use the lazy()  and Suspense() Functions
+```
+const LazyComponent = lazy(() => import('./LazyComponent'));
+```
+```
+ <Suspense fallback={<div>Loading...</div>}>
+        {/* The LazyComponent will only be loaded when needed */}
+        <LazyComponent />
+ </Suspense>
+```
