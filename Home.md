@@ -9,7 +9,7 @@ const MESSAGES = {
      }]
 }
 
-Object.freeze(MESSAGES);
+Object.freeze(MESSAGES); //Prevent outside value change
 
 export default MESSAGES;
 ```
