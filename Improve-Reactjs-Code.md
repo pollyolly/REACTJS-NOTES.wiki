@@ -178,3 +178,73 @@ const CounterStandalone = () => {
 
 export default CounterStandalone;
 ```
+### 6. Implement a 404 Component and Route
+```
+   <route path="*" component={<Error404/>} />
+```
+### 7. Fetch Data Progressively
+```
+// install react-lazyload package
+npm install react-lazyload
+```
+```
+// Create a component - ItemList.jsx
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+
+const ItemList = () => {
+  const [items, setItems] = useState([]);
+
+  useEffect(() => {
+    // Fetch data from your API here
+    axios.get('https://example.com/api/items')
+      .then(response => {
+        setItems(response.data);
+      })
+      .catch(error => {
+        console.error('Error fetching data:', error);
+      });
+  }, []);
+
+  return (
+    <div>
+      <h2>Item List</h2>
+      <ul>
+        {items.map(item => (
+          <li key={item.id}>
+            {item.name}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default ItemList;
+```
+```
+// App.js
+import React, { lazy, Suspense } from 'react';
+import LazyLoad from 'react-lazyload';
+
+// Import the lazy-loaded component
+const ItemList = lazy(() => import('./ItemList'));
+
+function App() {
+  return (
+    <div>
+      <h1>React LazyLoad with API Data Example</h1>
+
+      {/* Use React LazyLoad to lazy-load the component */}
+      <LazyLoad height={200}>
+        <Suspense fallback={<div>Loading...</div>}>
+          <ItemList />
+        </Suspense>
+      </LazyLoad>
+    </div>
+  );
+}
+
+export default App;
+
+```
