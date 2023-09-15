@@ -89,3 +89,47 @@ const Input = ({ type, placeholder, name, changeHandler }) => {
     onChange={changeHandler}/>
 }
 ```
+### 4. Have One File for Each Component
+```
+// Don't do this:
+import React from 'react';
+
+// File name: Input.jsx
+// This example shows how we are exporting 2 components from one file
+// We should NOT do this
+const Input = ({ type, placeholder, name, changeHandler }) => {
+    return <>
+    <input 
+    type={type} 
+    placeholder={placeholder} 
+    name={name} 
+    className="block p-2 my-2 text-black" 
+    onChange={changeHandler}/>
+    
+    <Icon type="warning"/>
+}
+        <>
+
+const Icon = ({ type, url}) => {
+    return <img src={url} data-type={type} />
+}
+
+export {Input, Icon};
+```
+
+```
+// Do this instead:
+// Input.jsx: create 2 separate files for Input and InputIcon
+import React from 'react';
+
+const Input = ({ type, placeholder, name, changeHandler }) => {
+    return <input 
+    type={type} 
+    placeholder={placeholder} 
+    name={name} 
+    className="block p-2 my-2 text-black" 
+    onChange={changeHandler}/>
+}
+
+export default Input;
+```
