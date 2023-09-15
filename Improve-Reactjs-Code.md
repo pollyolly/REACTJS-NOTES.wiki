@@ -133,3 +133,48 @@ const Input = ({ type, placeholder, name, changeHandler }) => {
 
 export default Input;
 ```
+### 5. Don't Use Inline Functions
+```
+// Don't do this:
+import React, { useState } from 'react';
+
+function CounterInline() {
+  const [count, setCount] = useState(0);
+
+  const handleIncrement = () => {
+    setCount(count + 1);
+  };
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={handleIncrement}>Increment</button> 
+    </div>
+  );
+}
+
+export default CounterInline;
+
+```
+```
+// Do this instead:
+import React, { useState } from 'react';
+
+// Standalone function for incrementing
+function incrementCount(currentCount, setCount) {
+  setCount(currentCount + 1);
+}
+
+const CounterStandalone = () => {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => incrementCount(count, setCount)}>Increment</button>
+    </div>
+  );
+}
+
+export default CounterStandalone;
+```
