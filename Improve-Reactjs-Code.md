@@ -183,6 +183,7 @@ export default CounterStandalone;
    <route path="*" component={<Error404/>} />
 ```
 ### 7. Fetch Data Progressively
+fetch the data on-demand – for example, on scrolling into view, on clicking of the pagination, and so on.
 ```
 // install react-lazyload package
 npm install react-lazyload
