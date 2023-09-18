@@ -9,7 +9,7 @@ package.json
   "private": true,
 }
 ```
-### Using Express server
+### Using with Express server
 package.json
 ```
 {
