@@ -1,4 +1,5 @@
-### You need to enable JavaScript to run this app
+## You need to enable JavaScript to run this app
+### ReactJs project
 package.json
 ```
 {
@@ -9,6 +10,7 @@ package.json
 }
 ```
 ### Using Express server
+package.json
 ```
 {
   "homepage": ".",
@@ -17,4 +19,13 @@ package.json
   "version": "0.1.0",
   "private": true,
 }
+```
+```
+// 👇️ serving static files from build directory
+app.use(express.static(path.join(__dirname, 'build')));
+
+// 👇️ catch-all route
+app.get('/*', function (req, res) {
+  res.sendFile(path.join(__dirname, 'build', 'index.html'));
+});
 ```
