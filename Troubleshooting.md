@@ -28,4 +28,19 @@ app.use(express.static(path.join(__dirname, 'build')));
 app.get('/*', function (req, res) {
   res.sendFile(path.join(__dirname, 'build', 'index.html'));
 });
+``` 
+## Unable to run mongodb using Macbook M1
+```
+$cd mongodb/bin/
+$./mongod
+
+Allow mongod in System Preference->Security&Privacy-> check and allow only 
+```
+#### ./mongod not running
+```
+Create the folder /data/db/ using ./mongod
+
+$cd mongodb/bin/
+$./mongod --dbpath ~/Desktop/data/db
+
 ```
