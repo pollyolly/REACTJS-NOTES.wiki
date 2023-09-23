@@ -30,17 +30,19 @@ app.get('/*', function (req, res) {
 });
 ``` 
 ## Unable to run mongodb using Macbook M1
+Allow in Security & Privacy
 ```
 $cd mongodb/bin/
 $./mongod
 
-Allow mongod in System Preference->Security&Privacy-> check and allow only 
+Allow mongod in System Preference -> Security & Privacy -> check and allow only 
 ```
-#### ./mongod not running
+#### Unable to change dbpath
+/var/root/Desktop/data/db not found
 ```
-Create the folder /data/db/ using ./mongod
+Create the folder /data/db/ in Desktop then run as sudo the command below
 
 $cd mongodb/bin/
-$./mongod --dbpath ~/Desktop/data/db
+$sudo ./mongod --dbpath ~/Desktop/data/db
 
 ```
