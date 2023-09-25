@@ -46,3 +46,8 @@ $cd mongodb/bin/
 $sudo ./mongod --dbpath ~/Desktop/data/db
 
 ```
+### Error database connection in localhost
+Makesure to use the ip based of localhost
+```
+const client = await MongoClient.connect("mongodb://127.0.0.1:27017");
+```
